@@ -43,6 +43,13 @@ article ul+p{margin-top:12px}
 details{margin-top:14px}
 summary{cursor:pointer}
 details p{margin-top:8px}
+.paper-links{word-spacing:.45em;margin-right:.45em}
+details.abstract{display:inline;margin-top:0}
+details.abstract summary{display:inline;list-style:none;color:var(--muted)}
+details.abstract summary::-webkit-details-marker{display:none}
+details.abstract summary span{color:var(--red)}
+details.abstract summary:hover span{text-decoration:underline}
+details.abstract p{margin-top:10px;color:var(--muted);font-size:17px}
 
 footer{border-top:1px solid var(--line);padding:18px 0;font-size:15px;color:var(--muted)}
 
