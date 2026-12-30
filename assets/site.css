@@ -6,7 +6,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:18px/1.6 'Spectral',Georgia,'Times New Roman',serif}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--red);text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2{font-weight:400;line-height:1.25}

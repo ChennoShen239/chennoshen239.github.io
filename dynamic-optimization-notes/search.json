@@ -1,16 +1,5 @@
 [
   {
-    "objectID": "references.html",
-    "href": "references.html",
-    "title": "References",
-    "section": "",
-    "text": "Acemoglu, Daron. 2009. Introduction to Modern Economic Growth.\nPrinceton, NJ: Princeton University Press.\n\n\nBellman, Richard. 1957. Dynamic Programming. Princeton, NJ:\nPrinceton University Press.\n\n\nBenhabib, Jess, Alberto Bisin, and Shenghao Zhu. 2015. “The Wealth\nDistribution in Bewley Economies with Capital Income Risk.”\nJournal of Economic Theory 159: 489–515.\n\n\nDixit, Avinash K. 1990. Optimization in Economic Theory. 2nd\ned. Oxford: Oxford University Press.\n\n\nHotelling, Harold. 1931. “The Economics of Exhaustible\nResources.” Journal of Political Economy 39 (2): 137–75.\n\n\nKamihigashi, Takashi. 2001. “Necessity of Transversality\nConditions for Infinite Horizon Problems.” Econometrica\n69 (4): 995–1012.\n\n\nMerton, Robert C. 1971. “Optimum Consumption and Portfolio Rules\nin a Continuous-Time Model.” Journal of Economic Theory\n3 (4): 373–413.\n\n\nMichel, Philippe. 1982. “On the Transversality Condition in\nInfinite Horizon Optimal Problems.” Econometrica 50 (4):\n975–85.\n\n\nMises, Ludwig von. 1949. Human Action: A Treatise on Economics.\nNew Haven, CT: Yale University Press.\n\n\nPontryagin, L. S., V. G. Boltyanskii, R. V. Gamkrelidze, and E. F.\nMishchenko. 1962. The Mathematical Theory of Optimal Processes.\nNew York: Interscience Publishers.\n\n\nRamsey, F. P. 1928. “A Mathematical Theory of Saving.”\nThe Economic Journal 38 (152): 543–59.\n\n\nStokey, Nancy L., Jr. Lucas Robert E., and Edward C. Prescott. 1989.\nRecursive Methods in Economic Dynamics. Cambridge, MA: Harvard\nUniversity Press.\n\n\nStrogatz, Steven H. 2018. Nonlinear Dynamics and Chaos: With\nApplications to Physics, Biology, Chemistry, and Engineering. 2nd\ned. Boca Raton, FL: CRC Press.\n\n\nXie, Jianhua. 2009. “Proof of the Sufficiency of the Solution to\nthe Brachistochrone Problem.” Mechanics in Engineering (Lixue\nYu Shijian) 31 (3).",
-    "crumbs": [
-      "Appendices",
-      "References"
-    ]
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Dynamic Optimization",
@@ -703,6 +692,17 @@
     "crumbs": [
       "Appendices",
       "Notation"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Acemoglu, Daron. 2009. Introduction to Modern Economic Growth.\nPrinceton University Press.\n\n\nBellman, Richard. 1957. Dynamic Programming. Princeton\nUniversity Press.\n\n\nDixit, Avinash K. 1990. Optimization in Economic Theory. 2nd\ned. Oxford University Press.\n\n\nHotelling, Harold. 1931. “The Economics of Exhaustible\nResources.” Journal of Political Economy 39 (2): 137–75.\n\n\nKamihigashi, Takashi. 2001. “Necessity of Transversality\nConditions for Infinite Horizon Problems.” Econometrica\n69 (4): 995–1012.\n\n\nMerton, Robert C. 1971. “Optimum Consumption and Portfolio Rules\nin a Continuous-Time Model.” Journal of Economic Theory\n3 (4): 373–413.\n\n\nMichel, Philippe. 1982. “On the Transversality Condition in\nInfinite Horizon Optimal Problems.” Econometrica 50 (4):\n975–85.\n\n\nMises, Ludwig von. 1949. Human Action: A Treatise on Economics.\nYale University Press.\n\n\nPontryagin, L. S., V. G. Boltyanskii, R. V. Gamkrelidze, and E. F.\nMishchenko. 1962. The Mathematical Theory of Optimal Processes.\nInterscience Publishers.\n\n\nRamsey, F. P. 1928. “A Mathematical Theory of Saving.”\nThe Economic Journal 38 (152): 543–59.\n\n\nStokey, Nancy L., Jr. Lucas Robert E., and Edward C. Prescott. 1989.\nRecursive Methods in Economic Dynamics. Harvard University\nPress.\n\n\nStrogatz, Steven H. 2018. Nonlinear Dynamics and Chaos: With\nApplications to Physics, Biology, Chemistry, and Engineering. 2nd\ned. CRC Press.\n\n\nXie, Jianhua. 2009. “Proof of the Sufficiency of the Solution to\nthe Brachistochrone Problem.” Mechanics in Engineering (Lixue\nYu Shijian) 31 (3).",
+    "crumbs": [
+      "Appendices",
+      "References"
     ]
   }
 ]

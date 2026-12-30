@@ -6,6 +6,7 @@
   --sans:'Spectral',Georgia,'Times New Roman',serif;
   --body:'Spectral',Georgia,'Times New Roman',serif;
   --ease:cubic-bezier(.2,.6,.2,1);
+  --code-bg:rgba(22,24,29,.045);
 }
 
 #title-block-header .description{display:none}
