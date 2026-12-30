@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A collection of notes on reinforcement learning.">
+<meta name="description" content="Personal notes on Ben Moll’s four lectures on reinforcement learning.">
 
 <title>References – Reinforcement Learning</title>
 <style>
@@ -175,12 +175,6 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Policy Gradient and Actor-Critic Methods</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./state-abstraction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">State Abstraction</span></span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -216,7 +210,6 @@ window.Quarto = {
   <ul>
   <li><a href="#what-these-notes-reconstruct" id="toc-what-these-notes-reconstruct" class="nav-link active" data-scroll-target="#what-these-notes-reconstruct">Main sources</a></li>
   <li><a href="#cited-along-the-way" id="toc-cited-along-the-way" class="nav-link" data-scroll-target="#cited-along-the-way">Cited along the way</a></li>
-  <li><a href="#state-abstraction" id="toc-state-abstraction" class="nav-link" data-scroll-target="#state-abstraction">State Abstraction</a></li>
   <li><a href="#further-reading-the-lectures-recommend" id="toc-further-reading-the-lectures-recommend" class="nav-link" data-scroll-target="#further-reading-the-lectures-recommend">Further reading the lectures recommend</a></li>
   <li><a href="#everything-this-book-stops-short-of" id="toc-everything-this-book-stops-short-of" class="nav-link" data-scroll-target="#everything-this-book-stops-short-of">Topics beyond the lectures</a></li>
   </ul>
@@ -247,7 +240,7 @@ window.Quarto = {
 <section id="what-these-notes-reconstruct" class="level2">
 <h2 class="anchored" data-anchor-id="what-these-notes-reconstruct">Main sources</h2>
 <p><strong>Ben Moll</strong>, <em>Reinforcement Learning for Economists</em>, lecture slides, London School of Economics. <a href="https://benjaminmoll.com/lectures/" class="uri">https://benjaminmoll.com/lectures/</a></p>
-<p>: The main source for Chapters 1 to 4.</p>
+<p>: The primary source. Four lectures, one per chapter here.</p>
 <p><strong>Shiyu Zhao</strong>, <em>Mathematical Foundations of Reinforcement Learning</em>, Springer, 2025. <a href="https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning" class="uri">https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning</a></p>
 <p>: Moll describes his slides as “mostly a shortened/adapted version” of Zhao’s book and refers to it for omitted proofs. It supplies the proofs developed here: Dvoretzky’s theorem and its multi-variable form (Chapter 6 there), the convergence of TD, Sarsa, and Q-learning and the action-value Bellman equations (Chapter 7), and the policy gradient theorem (Chapter 9). The full book and individual chapter PDFs are free on the repository above, which also carries the grid-world code the lectures point at.</p>
 </section>
@@ -267,17 +260,6 @@ window.Quarto = {
 </dl>
 <p><strong>Kevin P. Murphy</strong>, <em>Reinforcement Learning: An Overview</em>, 2025. <a href="https://arxiv.org/abs/2412.05265" class="uri">https://arxiv.org/abs/2412.05265</a></p>
 <p>: A survey cited in Chapter 4 for its treatment of actor-critic methods; it is less accessible than Zhao as an introduction.</p>
-</section>
-<section id="state-abstraction" class="level2">
-<h2 class="anchored" data-anchor-id="state-abstraction">State Abstraction</h2>
-<p><strong>Lihong Li, Thomas J. Walsh, and Michael L. Littman</strong>, “Towards a Unified Theory of State Abstraction for MDPs,” <em>International Symposium on Artificial Intelligence and Mathematics</em>, 2006. <a href="https://thomasjwalsh.net/pub/aima06Towards.pdf" class="uri">https://thomasjwalsh.net/pub/aima06Towards.pdf</a></p>
-<p>: Chapter 5 follows Definition 1, the preservation conditions in Definition 3, and the results on planning and Q-learning in Theorems 3–4.</p>
-<p><strong>Per Krusell and Anthony A. Smith, Jr.</strong>, “Income and Wealth Heterogeneity in the Macroeconomy,” <em>Journal of Political Economy</em> 106(5), 867–896, 1998. <a href="https://doi.org/10.1086/250034">Journal article</a> · <a href="https://www.liuyanecon.com/wp-content/uploads/KrusellSmith-1998.pdf">Full text</a></p>
-<p>This paper provides the household problem and calibration for the numerical environment in Chapter 5.</p>
-<p><strong>Per Krusell and Anthony A. Smith, Jr.</strong>, “Quantitative Macroeconomic Models with Heterogeneous Agents,” in <em>Advances in Economics and Econometrics</em>, Cambridge University Press, 2006. <a href="https://doi.org/10.1017/CBO9781139052269.010">Chapter</a></p>
-<p>Section 4.1 varies the initial wealth distribution in a two-period model to assess approximate aggregation.</p>
-<p><strong>Bo Li and Chen Gao</strong>, “The Krusell–Smith Method,” <em>Computational Economics</em>, Peking University, Spring 2026. <a href="https://chennoshen239.github.io/compecon-notes/lectures/05-krusell-smith.html">Lecture materials</a> · <a href="https://github.com/ChennoShen239/compecon-notes/blob/67221bda0b90400a85a584ef8bb4ad38a3e83b64/materials/lec05/KSMethod.ipynb">Pinned JAX notebook</a></p>
-<p>Chapter 5 uses the notebook’s household solver and panel simulation.</p>
 </section>
 <section id="further-reading-the-lectures-recommend" class="level2">
 <h2 class="anchored" data-anchor-id="further-reading-the-lectures-recommend">Further reading the lectures recommend</h2>
@@ -720,7 +702,7 @@ window.Quarto = {
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>The first four chapters follow Ben Moll’s reinforcement learning lectures, adapted from Shiyu Zhao’s <em>Mathematical Foundations of Reinforcement Learning</em>. Rights in those original materials remain with their authors.</p>
+<p>Unofficial study notes based on Ben Moll’s reinforcement learning lectures, themselves adapted from Shiyu Zhao’s <em>Mathematical Foundations of Reinforcement Learning</em>; all rights in those original materials remain with their authors.</p>
 </div>
   </div>
 </footer>
