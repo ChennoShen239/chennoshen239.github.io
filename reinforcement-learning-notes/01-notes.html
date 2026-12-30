@@ -677,7 +677,7 @@ v(s_{i})=\max_{a\in\mathcal{A}}\Big\{\,r_{a}(s_{i})+\beta\sum_{s_{j}\in\mathcal{
 <div id="fig-1-vfi-vs-hpi" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-1-vfi-vs-hpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="01-notes_files/figure-html/fig-1-vfi-vs-hpi-output-1.png" width="577" height="401" class="figure-img">
+<img src="01-notes_files/figure-html/fig-1-vfi-vs-hpi-output-1.png" width="576" height="405" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1-vfi-vs-hpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1.2: The two algorithms on the neoclassical growth model of <a href="#exm-ncgm" class="quarto-xref">Example&nbsp;<span>1.1</span></a>, with capital discretised onto a 250-point grid and <span class="math inline">\(\beta=0.96\)</span>. VFI has contraction modulus <span class="math inline">\(\beta\)</span>; its log error path is nearly linear. HPI reaches machine precision at iteration 18, and the policy stops changing at iteration 19. Matching that accuracy by VFI takes on the order of <span class="math inline">\(\log(10^{-15})/\log\beta\approx850\)</span> sweeps.
@@ -712,11 +712,11 @@ Important
 <p>The improvement step is itself a Q-function maximization: <span class="math display">\[
 \begin{aligned}
 \pi_{k+1}(s)
-&amp;=\argmax_{\pi}\Big\{\,r(s,\pi)+\beta\sum_{s'\in\mathcal{S}}v_{\pi_{k}}(s')\,p(s'\given s,\pi)\,\Big\}\\
-&amp;=\argmax_{\pi}q_{\pi_{k}}(s,\pi),
+&amp;=\argmax_{a\in\mathcal{A}}\Big\{\,r(s,a)+\beta\sum_{s'\in\mathcal{S}}v_{\pi_{k}}(s')\,p(s'\given s,a)\,\Big\}\\
+&amp;=\argmax_{a\in\mathcal{A}}q_{\pi_{k}}(s,a),
 \end{aligned}
-\]</span> where <span class="math inline">\(q_{\pi_{k}}\)</span> is the Q-function under policy <span class="math inline">\(\pi_{k}\)</span>. In vector form, <span class="math display">\[
-\boldsymbol{\pi}_{k+1}=\argmax_{\boldsymbol{\pi}}\mathbf{q}_{\pi,\pi_{k}},
+\]</span> where <span class="math inline">\(q_{\pi_{k}}\)</span> is the Q-function under policy <span class="math inline">\(\pi_{k}\)</span>. In vector form, maximizing component-wise, <span class="math display">\[
+\boldsymbol{\pi}_{k+1}=\argmax_{a\in\mathcal{A}}\mathbf{q}_{a,\pi_{k}},
 \qquad\text{with}\quad
 \mathbf{q}_{a,\pi_{k}}=\mathbf{r}_{a}+\beta\,\mathbf{P}_{a}\mathbf{v}_{\pi_{k}}.
 \]</span></p>

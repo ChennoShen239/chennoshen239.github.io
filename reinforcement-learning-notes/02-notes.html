@@ -728,7 +728,7 @@ w_{k+1}=w_{k}-\alpha_{k}(w_{k}-x_{k}).
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>In <a href="#eq-mean-general" class="quarto-xref">Equation&nbsp;<span>2.9</span></a>, <code>alpha</code> is a constant or an array of steps <span class="math inline">\(\alpha_{k}\)</span>. With <span class="math inline">\(\alpha_{k}=1/k\)</span>, the estimate is the mean of the first <span class="math inline">\(k\)</span> samples regardless of <span class="math inline">\(w_{0}\)</span>.</p>
-<div id="8b407e1f" class="cell" data-execution_count="3">
+<div id="f89846f2" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mean_estimation_path(x, alpha, w0):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Run w_{k+1} = w_k - alpha_k (w_k - x_k) over the sample stream x.</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -790,7 +790,7 @@ g(w)=0,
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The theorem and proof below are stated for <strong>scalar</strong> <span class="math inline">\(w\)</span>, because the proof’s mean value theorem step needs a single intermediate point and that is a one-dimensional fact. Everything survives in <span class="math inline">\(\R^{m}\)</span> with two substitutions: replace the mean value theorem by the integral form <span class="math inline">\(g(w_{k})-g(w^{*})=\big[\int_{0}^{1}\nabla_{w}g\big(w^{*}+\tau\Delta_{k}\big)\,d\tau\big]\Delta_{k}\)</span>, and replace condition 1 by a uniform spectral bound <span class="math inline">\(0&lt;c_{1}I\preceq\nabla_{w}g(w)\preceq c_{2}I\)</span> on the Jacobian. The vector case is what Chapters 3 and 4 actually use, since there <span class="math inline">\(w\)</span> and <span class="math inline">\(\theta\)</span> are parameter vectors.</p>
+<p>The theorem and proof below are stated for <strong>scalar</strong> <span class="math inline">\(w\)</span>, where the mean value theorem reduces <span class="math inline">\(g(w_{k})-g(w^{*})\)</span> to a scalar multiple of <span class="math inline">\(w_{k}-w^{*}\)</span>. In <span class="math inline">\(\R^{m}\)</span> (where Chapters 3 and 4 work), condition 1 is replaced by uniform monotonicity <span class="math inline">\((w-w^{*})^{\!\top}\big(g(w)-g(w^{*})\big)\geq c_{1}\|w-w^{*}\|_{2}^{2}\)</span> and linear growth <span class="math inline">\(\|g(w)-g(w^{*})\|_{2}\leq c_{2}\|w-w^{*}\|_{2}\)</span> (satisfied under <span class="math inline">\(c_{1}I\preceq\nabla_{w}^{2}J(w)\preceq c_{2}I\)</span> when <span class="math inline">\(g=\nabla_{w}J\)</span>), and convergence follows from an <span class="math inline">\(\ell_{2}\)</span> Lyapunov and Robbins-Siegmund supermartingale argument rather than coordinatewise scalar substitution.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -817,13 +817,13 @@ w_{k+1}=w_{k}-\alpha_{k}\,\tilde{g}(w_{k},\eta_{k}),
 \tag{2.10}\]</span></span></p>
 <p>where <span class="math inline">\(w_{k}\)</span> is the <span class="math inline">\(k\)</span>-th estimate of the root, <span class="math inline">\(\tilde{g}(w_{k},\eta_{k})=g(w_{k})+\eta_{k}\)</span> is the <span class="math inline">\(k\)</span>-th noisy observation, and <span class="math inline">\(\alpha_{k}&gt;0\)</span> is the step size.</p>
 <div id="thm-robbins-monro" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2.1 (Robbins-Monro)</strong></span> In the RM algorithm <a href="#eq-rm" class="quarto-xref">Equation&nbsp;<span>2.10</span></a>, suppose</p>
+<p><span class="theorem-title"><strong>Theorem 2.1 (Robbins-Monro)</strong></span> In the RM algorithm <a href="#eq-rm" class="quarto-xref">Equation&nbsp;<span>2.10</span></a>, let <span class="math inline">\(\{\alpha_{k}\}\)</span> be positive deterministic (or <span class="math inline">\(\mathcal{H}_{k}\)</span>-measurable) step sizes, and suppose</p>
 <ol type="1">
 <li><span class="math inline">\(0&lt;c_{1}\leq\nabla_{w}g(w)\leq c_{2}\)</span> for all <span class="math inline">\(w\)</span>;</li>
-<li><span class="math inline">\(\sum_{k=1}^{\infty}\alpha_{k}=\infty\)</span> and <span class="math inline">\(\sum_{k=1}^{\infty}\alpha_{k}^{2}&lt;\infty\)</span>;</li>
+<li><span class="math inline">\(\sum_{k=1}^{\infty}\alpha_{k}=\infty\)</span> and <span class="math inline">\(\sum_{k=1}^{\infty}\alpha_{k}^{2}&lt;\infty\)</span> almost surely;</li>
 <li><span class="math inline">\(\E[\eta_{k}\given\mathcal{H}_{k}]=0\)</span> and <span class="math inline">\(\E[\eta_{k}^{2}\given\mathcal{H}_{k}]\leq C\)</span> almost surely, for a constant <span class="math inline">\(C\)</span> not depending on <span class="math inline">\(k\)</span>,</li>
 </ol>
-<p>where <span class="math inline">\(\mathcal{H}_{k}=\{w_{k},w_{k-1},\dots\}\)</span>. Then <span class="math inline">\(w_{k}\)</span> converges with probability 1 to the root <span class="math inline">\(w^{*}\)</span> satisfying <span class="math inline">\(g(w^{*})=0\)</span>.</p>
+<p>where <span class="math inline">\(\mathcal{H}_{k}=\{w_{k},w_{k-1},\dots,\eta_{k-1},\dots,\alpha_{k},\alpha_{k-1},\dots\}\)</span>. Then <span class="math inline">\(w_{k}\)</span> converges with probability 1 to the root <span class="math inline">\(w^{*}\)</span> satisfying <span class="math inline">\(g(w^{*})=0\)</span>.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Reading the three conditions">
 <div class="callout-header d-flex align-content-center">
@@ -850,12 +850,12 @@ w_{k+1}=w_{k}-\alpha_{k}\,\tilde{g}(w_{k},\eta_{k}),
 <div id="thm-dvoretzky" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2.2 (Dvoretzky)</strong></span> Consider the stochastic process <span id="eq-dvoretzky"><span class="math display">\[
 \Delta_{k+1}=(1-\alpha_{k})\Delta_{k}+\beta_{k}\eta_{k},
-\tag{2.11}\]</span></span> where <span class="math inline">\(\{\alpha_{k}\},\{\beta_{k}\},\{\eta_{k}\}\)</span> are stochastic sequences with <span class="math inline">\(\alpha_{k}\geq0\)</span> and <span class="math inline">\(\beta_{k}\geq0\)</span>. Then <span class="math inline">\(\Delta_{k}\)</span> converges to zero almost surely if</p>
+\tag{2.11}\]</span></span> where <span class="math inline">\(\{\alpha_{k}\},\{\beta_{k}\},\{\eta_{k}\}\)</span> are stochastic sequences with <span class="math inline">\(\alpha_{k}\geq0\)</span> and <span class="math inline">\(\beta_{k}\geq0\)</span>, and <span class="math inline">\(\Delta_{k},\alpha_{k},\beta_{k}\)</span> are <span class="math inline">\(\mathcal{H}_{k}\)</span>-measurable. Then <span class="math inline">\(\Delta_{k}\)</span> converges to zero almost surely if</p>
 <ol type="1">
 <li><span class="math inline">\(\sum_{k}\alpha_{k}=\infty\)</span>, <span class="math inline">\(\sum_{k}\alpha_{k}^{2}&lt;\infty\)</span>, and <span class="math inline">\(\sum_{k}\beta_{k}^{2}&lt;\infty\)</span> uniformly almost surely;</li>
 <li><span class="math inline">\(\E[\eta_{k}\given\mathcal{H}_{k}]=0\)</span> and <span class="math inline">\(\E[\eta_{k}^{2}\given\mathcal{H}_{k}]\leq C\)</span> almost surely,</li>
 </ol>
-<p>where <span class="math inline">\(\mathcal{H}_{k}=\{\Delta_{k},\Delta_{k-1},\dots,\eta_{k-1},\dots,\alpha_{k-1},\dots,\beta_{k-1},\dots\}\)</span> is the history.</p>
+<p>where <span class="math inline">\(\mathcal{H}_{k}=\{\Delta_{k},\Delta_{k-1},\dots,\eta_{k-1},\dots,\alpha_{k},\alpha_{k-1},\dots,\beta_{k},\beta_{k-1},\dots\}\)</span> is the history.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1053,9 +1053,9 @@ Table&nbsp;2.3: Gradient estimates for <a href="#eq-sgd-objective" class="quarto
 </div>
 <p>The last row is <strong>stochastic gradient descent (SGD)</strong>:</p>
 <p><span id="eq-sgd"><span class="math display">\[
-w_{k+1}=w_{k}-\alpha_{k}\,\nabla_{w}f(w_{k},x_{k}).
+w_{k+1}=w_{k}-\alpha_{k}\,\nabla_{w}f(w_{k},x_{k}),
 \tag{2.13}\]</span></span></p>
-<p>It replaces the true gradient with a noisy single-sample estimate. Its convergence follows from <a href="#thm-robbins-monro" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> under that theorem’s assumptions.</p>
+<p>where <span class="math inline">\(\{x_{k}\}\)</span> are sampled i.i.d. from the distribution of <span class="math inline">\(X\)</span> (independently of <span class="math inline">\(\mathcal{H}_{k}\)</span>). It replaces the true gradient with a noisy single-sample estimate. Its convergence follows from <a href="#thm-robbins-monro" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> under that theorem’s assumptions.</p>
 <div class="block-proof callout callout-style-default callout-note callout-titled" title="Derivation: SGD is Robbins-Monro on the first-order condition">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1070,11 +1070,11 @@ w_{k+1}=w_{k}-\alpha_{k}\,\nabla_{w}f(w_{k},x_{k}).
 <div class="callout-body-container callout-body">
 <p>Minimizing <a href="#eq-sgd-objective" class="quarto-xref">Equation&nbsp;<span>2.12</span></a> means solving its first-order condition, which is a root-finding problem in the sense of the previous section: <span class="math display">\[
 g(w)\defeq\nabla_{w}J(w)=\E\big[\nabla_{w}f(w,X)\big]=0 ,
-\]</span> where the interchange of <span class="math inline">\(\nabla_{w}\)</span> and <span class="math inline">\(\E\)</span> assumes <span class="math inline">\(f(\cdot,x)\)</span> is differentiable and that <span class="math inline">\(\|\nabla_{w}f(w,X)\|\)</span> is dominated near <span class="math inline">\(w\)</span> by an integrable envelope, so dominated convergence applies to the difference quotients. We cannot evaluate <span class="math inline">\(g\)</span>, since it is an expectation over an unknown distribution. But with a sample <span class="math inline">\(x\)</span> in hand we can evaluate <span class="math inline">\(\nabla_{w}f(w,x)\)</span>, and it is <span class="math inline">\(g\)</span> plus zero-mean noise: <span class="math display">\[
-\tilde{g}(w,x)=\nabla_{w}f(w,x)
-=\underbrace{\E\big[\nabla_{w}f(w,X)\big]}_{g(w)}
-+\underbrace{\Big(\nabla_{w}f(w,x)-\E\big[\nabla_{w}f(w,X)\big]\Big)}_{\eta} .
-\]</span> Substituting into the RM algorithm <a href="#eq-rm" class="quarto-xref">Equation&nbsp;<span>2.10</span></a> gives exactly <a href="#eq-sgd" class="quarto-xref">Equation&nbsp;<span>2.13</span></a>. SGD is RM applied to a gradient, with the three convergence conditions of <a href="#thm-robbins-monro" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> imposed on <span class="math inline">\(g=\nabla_{w}J\)</span>.</p>
+\]</span> where the interchange of <span class="math inline">\(\nabla_{w}\)</span> and <span class="math inline">\(\E\)</span> assumes <span class="math inline">\(f(\cdot,x)\)</span> is differentiable and that <span class="math inline">\(\|\nabla_{w}f(w,X)\|\)</span> is dominated near <span class="math inline">\(w\)</span> by an integrable envelope, so dominated convergence applies to the difference quotients. We cannot evaluate <span class="math inline">\(g\)</span>, since it is an expectation over an unknown distribution. At step <span class="math inline">\(k\)</span>, with an independent draw <span class="math inline">\(x_{k}\)</span> from the distribution of <span class="math inline">\(X\)</span>, we evaluate <span class="math inline">\(\nabla_{w}f(w_{k},x_{k})\)</span>, which is <span class="math inline">\(g(w_{k})\)</span> plus conditional zero-mean noise: <span class="math display">\[
+\tilde{g}(w_{k},x_{k})=\nabla_{w}f(w_{k},x_{k})
+=\underbrace{\E\big[\nabla_{w}f(w_{k},X)\given\mathcal{H}_{k}\big]}_{g(w_{k})}
++\underbrace{\Big(\nabla_{w}f(w_{k},x_{k})-\nabla_{w}J(w_{k})\Big)}_{\eta_{k}} .
+\]</span> Substituting into the RM algorithm <a href="#eq-rm" class="quarto-xref">Equation&nbsp;<span>2.10</span></a> gives <a href="#eq-sgd" class="quarto-xref">Equation&nbsp;<span>2.13</span></a>. Thus SGD is RM applied to <span class="math inline">\(g=\nabla_{w}J\)</span>, with condition 1 of <a href="#thm-robbins-monro" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> imposed on <span class="math inline">\(g\)</span>, condition 2 on <span class="math inline">\(\{\alpha_{k}\}\)</span>, and condition 3 (uniformly bounded conditional variance <span class="math inline">\(\E[\eta_{k}^{2}\given\mathcal{H}_{k}]\leq C\)</span>) imposed on the sample-gradient noise <span class="math inline">\(\eta_{k}=\nabla_{w}f(w_{k},x_{k})-\nabla_{w}J(w_{k})\)</span>.</p>
 </div>
 </div>
 </div>

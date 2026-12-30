@@ -446,7 +446,7 @@ x_1 \preceq x_2 \quad\Longleftrightarrow\quad f(x_1)\le_Y f(x_2).
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>The course develops <em>continuous-variable</em> dynamic optimization, mostly <em>deterministic</em>. The calculus of variations and optimal control are treated in <strong>continuous time only</strong>; dynamic programming is treated in <strong>both discrete and continuous time</strong>, and is where the stochastic case enters. Static optimality conditions (<a href="#sec-intro-statement" class="quarto-xref"><span>Mathematical statement</span></a>) and ODE theory support the continuous-time methods. Combinatorial problems such as the knapsack (<a href="05-dynamic-programming.html#exm-knapsack" class="quarto-xref">Example&nbsp;<span>6.4</span></a>) appear only to motivate; we do not develop their algorithmics.</p>
+<p>The course develops <em>continuous-variable</em> dynamic optimization, mostly <em>deterministic</em>. The calculus of variations and optimal control are treated in <strong>continuous time only</strong>; dynamic programming is treated in <strong>both discrete and continuous time</strong>, and is where the stochastic case enters. Static optimality conditions (<a href="#sec-intro-statement" class="quarto-xref"><span>Mathematical statement</span></a>) and ODE theory support the continuous-time methods. Combinatorial problems such as the knapsack (<a href="#exm-knapsack" class="quarto-xref">Example&nbsp;<span>2</span></a>) appear only to motivate; we do not develop their algorithmics.</p>
 </div>
 </div>
 </div>
@@ -477,10 +477,10 @@ x_1 \preceq x_2 \quad\Longleftrightarrow\quad f(x_1)\le_Y f(x_2).
 \max_{x}\ \theta x-x^2 \quad\text{s.t.}\quad x\in[0,\theta]
 \qquad\text{versus}\qquad
 \max_{(x,\theta)}\ \theta x-x^2 \quad\text{s.t.}\quad x\in[0,\theta],\ \theta\in[0,1].
-\]</span> In the first, <span class="math inline">\(\theta\)</span> is a fixed parameter and the optimizer chooses only <span class="math inline">\(x\)</span> (obtaining a value <span class="math inline">\(V(\theta)\)</span> that depends on <span class="math inline">\(\theta\)</span>); in the second, <span class="math inline">\(\theta\)</span> is <em>also</em> chosen. The <strong>nested-maximization identity</strong> relates them: <span id="eq-nested-max"><span class="math display">\[
-\max_{(x,\theta)}f(x,\theta)
-=\max_{\theta}\Bigl(\max_{x}f(x,\theta)\Bigr)
-=\max_{x}\Bigl(\max_{\theta}f(x,\theta)\Bigr),
+\]</span> In the first, <span class="math inline">\(\theta\)</span> is a fixed parameter and the optimizer chooses only <span class="math inline">\(x\)</span> (obtaining a value <span class="math inline">\(V(\theta)\)</span> that depends on <span class="math inline">\(\theta\)</span>); in the second, <span class="math inline">\(\theta\)</span> is <em>also</em> chosen. On a product set <span class="math inline">\((x,\theta)\in X\times\Theta\)</span>, the <strong>nested-maximization identity</strong> relates them: <span id="eq-nested-max"><span class="math display">\[
+\max_{(x,\theta)\in X\times\Theta}f(x,\theta)
+=\max_{\theta\in\Theta}\Bigl(\max_{x\in X}f(x,\theta)\Bigr)
+=\max_{x\in X}\Bigl(\max_{\theta\in\Theta}f(x,\theta)\Bigr).
 \tag{5}\]</span></span> The nested maximization underlies dynamic programming.</p>
 </div>
 </div>
@@ -593,11 +593,11 @@ p_1 x_1+\cdots+p_n x_n\le C,\quad x_1\ge 0,\dots,x_n\ge 0 .
 <p><span class="theorem-title"><strong>Example 4 (Optimal resource extraction (continuous-time, optimal control))</strong></span> An owner holds the rights to a mineral deposit for <span class="math inline">\(T\)</span> years. Let <span class="math inline">\(x(t)\)</span> be the stock remaining at time <span class="math inline">\(t\)</span> and <span class="math inline">\(y(t)\ge 0\)</span> the extraction rate, so the stock depletes according to <span class="math inline">\(\dot x=-y\)</span>. The product sells at price <span class="math inline">\(p(t)\)</span> in a competitive market; extracting at rate <span class="math inline">\(y\)</span> from a stock <span class="math inline">\(x\)</span> costs <span class="math inline">\(c(x,y)\)</span> per unit time; the discount rate is <span class="math inline">\(\rho&gt;0\)</span> and the initial stock is <span class="math inline">\(x(0)=x_0\)</span>. The owner solves <span class="math display">\[
 \max_{y(\cdot)}\ \int_0^T e^{-\rho t}\bigl[\,p(t)\,y - c(x,y)\,\bigr]\,\mathrm{d}t
 \qquad\text{s.t.}\qquad
-\dot x=-y,\quad x(0)=x_0,\quad y\ge 0,
+\dot x=-y,\quad x(0)=x_0,\quad x\ge 0,\quad y\ge 0,
 \]</span> which is a textbook <strong>optimal-control</strong> problem with state <span class="math inline">\(x\)</span> (the stock) and control <span class="math inline">\(y\)</span> (the extraction rate). Eliminating the control via <span class="math inline">\(y=-\dot x\)</span> turns it into the equivalent <strong>variational</strong> problem <span class="math display">\[
 \min_{x(\cdot)}\ \int_0^T e^{-\rho t}\bigl[\,p(t)\,\dot x + c(x,-\dot x)\,\bigr]\,\mathrm{d}t
-\qquad\text{s.t.}\qquad x(0)=x_0 ,
-\]</span> a concrete instance of the equivalence “calculus of variations <span class="math inline">\(=\)</span> optimal control with <span class="math inline">\(\dot x=u\)</span>” noted after <a href="#eq-intro-hamiltonian" class="quarto-xref">Equation&nbsp;<span>7</span></a>. Its solution, Hotelling’s rule, that the resource’s marginal value rises at the discount rate, is derived in <a href="./03-calculus-of-variations.html">Chapter 3</a> and revisited with the maximum principle in <a href="./04-optimal-control.html">Chapter 4</a>.</p>
+\qquad\text{s.t.}\qquad x(0)=x_0,\quad x\ge 0,\quad \dot x\le 0,
+\]</span> a concrete instance of the equivalence “calculus of variations <span class="math inline">\(=\)</span> optimal control with <span class="math inline">\(\dot x=u\)</span>” noted after <a href="#eq-intro-hamiltonian" class="quarto-xref">Equation&nbsp;<span>7</span></a>. When extraction cost depends only on the rate (<span class="math inline">\(c_x=0\)</span>, i.e.&nbsp;<span class="math inline">\(c(y)\)</span>), its solution gives Hotelling’s rule, that the resource’s marginal value rises at the discount rate <span class="math inline">\(\rho\)</span>; this is derived in <a href="./03-calculus-of-variations.html">Chapter 3</a> and revisited with the maximum principle in <a href="./04-optimal-control.html">Chapter 4</a>.</p>
 </div>
 <p>A notational convention used throughout the dynamic chapters and already visible above: a time-dependent quantity is written <span class="math inline">\(x\)</span> rather than <span class="math inline">\(x(t)\)</span> when no confusion results, and a dot denotes the time derivative, <span class="math inline">\(\dot x=\mathrm{d}x/\mathrm{d}t\)</span>.</p>
 </section>

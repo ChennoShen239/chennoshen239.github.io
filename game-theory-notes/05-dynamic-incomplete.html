@@ -380,7 +380,7 @@ Table&nbsp;5.2: The chain-store game at <span class="math inline">\(p=\tfrac12\)
 </div>
 </figure>
 </div>
-<p>There are two pure-strategy Nash equilibria, <span class="math inline">\((SS,F)\)</span> and <span class="math inline">\((ES,A)\)</span>. Since the extensive-form game can equally be cast as a Bayesian game, these are precisely its <strong>Bayesian Nash equilibria</strong> (<a href="04-static-incomplete.html#def-4-bne" class="quarto-xref">Definition&nbsp;<span>4.3</span></a>). Both are subgame perfect, yet <span class="math inline">\((SS,F)\)</span> involves exactly the kind of non-credible behaviour we wanted to rule out: accommodating is better than fighting for the incumbent <em>regardless</em> of the entrant’s type (<span class="math inline">\(A\)</span> weakly dominates <span class="math inline">\(F\)</span> in the incumbent’s row of payoffs), so the threat to fight should not deter entry.</p>
+<p>There are two pure-strategy Nash equilibria, <span class="math inline">\((SS,F)\)</span> and <span class="math inline">\((ES,A)\)</span>. Since the extensive-form game can equally be cast as a Bayesian game, these are precisely its <strong>Bayesian Nash equilibria</strong> (<a href="04-static-incomplete.html#def-4-bne" class="quarto-xref">Definition&nbsp;<span>4.3</span></a>). Both are subgame perfect, yet <span class="math inline">\((SS,F)\)</span> involves exactly the kind of non-credible behaviour we wanted to rule out: accommodating is better than fighting for the incumbent <em>regardless</em> of the entrant’s type (<span class="math inline">\(A\)</span> weakly dominates <span class="math inline">\(F\)</span> in the incumbent’s column payoffs), so the threat to fight should not deter entry.</p>
 </section>
 <section id="why-subgame-perfection-has-no-bite" class="level3">
 <h3 class="anchored" data-anchor-id="why-subgame-perfection-has-no-bite">Why subgame perfection has no bite</h3>
@@ -679,7 +679,7 @@ D(a_1) \equiv \Big\{\, \theta \in \Theta \ \Big|\
 U(\theta) &gt; \max_{a_2 \in BR_2(\Theta, a_1)} v_1(a_1, a_2, \theta) \,\Big\} .
 \]</span></p>
 <div id="def-5-intuitive" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5.4 (Failing the intuitive criterion (Cho–Kreps))</strong></span> A PBE <span class="math inline">\(\sigma\)</span> of a signaling game <strong>fails the intuitive criterion</strong> if there exists a type <span class="math inline">\(\theta\)</span> and an off-path action <span class="math inline">\(a_1\)</span> such that <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 5.4 (Failing the intuitive criterion (Cho–Kreps))</strong></span> A PBE <span class="math inline">\(\sigma\)</span> of a signaling game <strong>fails the intuitive criterion</strong> if there exists an off-path action <span class="math inline">\(a_1\)</span> with <span class="math inline">\(\Theta \sm D(a_1) \neq \varnothing\)</span> and a type <span class="math inline">\(\theta \in \Theta\)</span> such that <span class="math display">\[
 U(\theta) &lt; \min_{a_2 \in BR_2(\Theta \sm D(a_1),\, a_1)} v_1(a_1, a_2, \theta) .
 \]</span></p>
 </div>
@@ -696,17 +696,17 @@ U(H) = 6 &lt; 8 = \min_{a_2 \in BR_2(\Theta \sm D(D),\, D)} v_1(D, a_2, H) .
 <p>In a <strong>cheap-talk</strong> game (Crawford and Sobel), the message has no direct effect on payoffs. It can affect the receiver’s action through the information it conveys.</p>
 <p>The structure is as follows. Nature draws a type <span class="math inline">\(\theta \in \Theta\)</span> from a known distribution <span class="math inline">\(p\)</span>. The <strong>sender</strong> (player 1) learns <span class="math inline">\(\theta\)</span> and sends a message <span class="math inline">\(a_1 \in A_1\)</span>; the <strong>receiver</strong> (player 2) observes <span class="math inline">\(a_1\)</span> and chooses an action <span class="math inline">\(a_2 \in A_2\)</span>. Payoffs <span class="math inline">\(v_1(a_2, \theta)\)</span> and <span class="math inline">\(v_2(a_2, \theta)\)</span> depend on the receiver’s action and the type, <em>not</em> on the message. Strategies are <span class="math inline">\(\sigma_1: \Theta \to \Delta(A_1)\)</span> for the sender and <span class="math inline">\(\sigma_2: A_1 \to
 \Delta(A_2)\)</span> for the receiver, and player 2 holds beliefs <span class="math inline">\(\mu: A_1 \to
-\Delta(\Theta)\)</span>, with <span class="math inline">\(\mu(\cdot \mid a_1)\)</span> the posterior over types after message <span class="math inline">\(a_1\)</span>. A PBE is a pair <span class="math inline">\((\sigma_1^*, \sigma_2^*)\)</span> and beliefs <span class="math inline">\(\mu\)</span> satisfying:</p>
+\Delta(\Theta)\)</span>, with <span class="math inline">\(\mu(\cdot \mid a_1)\)</span> the posterior over types after message <span class="math inline">\(a_1\)</span>. Writing the conditions first for finite <span class="math inline">\(\Theta, A_1, A_2\)</span> (with integrals and densities replacing sums in the continuous example below) and extending payoffs linearly to mixed actions <span class="math inline">\(\alpha_2 \in \Delta(A_2)\)</span> by <span class="math inline">\(v_i(\alpha_2, \theta) \equiv \sum_{a_2 \in A_2} \alpha_2(a_2)\, v_i(a_2, \theta)\)</span>, a PBE is a pair <span class="math inline">\((\sigma_1^*, \sigma_2^*)\)</span> and beliefs <span class="math inline">\(\mu\)</span> satisfying:</p>
 <ol type="1">
-<li><strong>Sender optimality:</strong> for each <span class="math inline">\(\theta\)</span>, <span class="math display">\[
-\sigma_1^*(\theta) \in \argmax_{\sigma_1 \in \Sigma_1}
-\sum_{a_1 \in A_1} \sigma_1(a_1)\, v_1\big(\sigma_2^*(a_1), \theta\big);
+<li><strong>Sender optimality:</strong> for each <span class="math inline">\(\theta \in \Theta\)</span>, <span class="math display">\[
+\sigma_1^*(\theta) \in \argmax_{\alpha_1 \in \Delta(A_1)}
+\sum_{a_1 \in A_1} \alpha_1(a_1)\, v_1\big(\sigma_2^*(a_1), \theta\big);
 \]</span></li>
-<li><strong>Receiver optimality:</strong> for each <span class="math inline">\(a_1\)</span>, <span class="math display">\[
-\sigma_2^*(a_1) \in \argmax_{\sigma_2 \in \Sigma_2}
-\sum_{\theta \in \Theta} \mu(\theta \mid a_1)\, v_2(\sigma_2, \theta);
+<li><strong>Receiver optimality:</strong> for each <span class="math inline">\(a_1 \in A_1\)</span>, <span class="math display">\[
+\sigma_2^*(a_1) \in \argmax_{\alpha_2 \in \Delta(A_2)}
+\sum_{\theta \in \Theta} \mu(\theta \mid a_1)\, v_2(\alpha_2, \theta);
 \]</span></li>
-<li><strong>Consistency (Bayes’ rule on path):</strong> if <span class="math inline">\(a_1\)</span> is on the path, <span class="math display">\[
+<li><strong>Consistency (Bayes’ rule on path):</strong> if <span class="math inline">\(a_1\)</span> is on the path (<span class="math inline">\(\sum_{\theta'} p(\theta')\,\sigma_1^*(\theta')[a_1] &gt; 0\)</span>), <span class="math display">\[
 \mu(\theta \mid a_1) =
 \frac{p(\theta)\,\sigma_1^*(\theta)[a_1]}
      {\sum_{\theta'} p(\theta')\,\sigma_1^*(\theta')[a_1]} .
@@ -768,7 +768,7 @@ v_1(a_2, \theta) = -(a_2 - b - \theta)^2,
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Suppose the sender uses only two messages: there is a set <span class="math inline">\(L \subset \Theta\)</span> and messages <span class="math inline">\(a_1, a_1'\)</span> with <span class="math inline">\(s_1(\theta) = a_1\)</span> for <span class="math inline">\(\theta \in L\)</span> and <span class="math inline">\(s_1(\theta) = a_1'\)</span> otherwise, and (without loss) <span class="math inline">\(s_2(a_1) &lt; s_2(a_1')\)</span>. If this profile together with some consistent beliefs is a PBE, then there is a cutoff <span class="math inline">\(\theta^* \in (0,1)\)</span> such that</p>
+<p>Suppose the sender uses two on-path messages inducing distinct actions: there is a measurable set <span class="math inline">\(L \subset \Theta\)</span> with <span class="math inline">\(\Prob(L) \in (0,1)\)</span> and messages <span class="math inline">\(a_1, a_1'\)</span> with <span class="math inline">\(s_1(\theta) = a_1\)</span> for <span class="math inline">\(\theta \in L\)</span> and <span class="math inline">\(s_1(\theta) = a_1'\)</span> otherwise, and (without loss) <span class="math inline">\(s_2(a_1) &lt; s_2(a_1')\)</span>. If this profile together with some consistent beliefs is a PBE, then there is a cutoff <span class="math inline">\(\theta^* \in (0,1)\)</span> such that</p>
 <ol type="i">
 <li><p>the sender uses a cutoff rule, <span class="math inline">\(s_1(\theta) = a_1\)</span> if <span class="math inline">\(\theta &lt; \theta^*\)</span> and <span class="math inline">\(s_1(\theta) = a_1'\)</span> if <span class="math inline">\(\theta &gt; \theta^*\)</span>;</p></li>
 <li><p>type <span class="math inline">\(\theta^*\)</span> is indifferent between the two messages;</p></li>
@@ -777,7 +777,7 @@ v_1(a_2, \theta) = -(a_2 - b - \theta)^2,
 </div>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Suppose <span class="math inline">\(s_1(\theta) = a_1\)</span> for some interior <span class="math inline">\(\theta\)</span>. Sender optimality gives <span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(\Prob(L) \in (0,1)\)</span>, both <span class="math inline">\(L\)</span> and <span class="math inline">\(\Theta \sm L\)</span> contain interior types in <span class="math inline">\((0,1)\)</span>. Suppose <span class="math inline">\(s_1(\theta) = a_1\)</span> for some <span class="math inline">\(\theta \in L\)</span>. Sender optimality gives <span class="math display">\[
 -(s_2(a_1) - b - \theta)^2 \ge -(s_2(a_1') - b - \theta)^2 ,
 \]</span> equivalently <span class="math display">\[
 2\big(s_2(a_1) - s_2(a_1')\big)\theta \ge (s_2(a_1) - b)^2 - (s_2(a_1') - b)^2 .
@@ -797,8 +797,7 @@ v_1(a_2, \theta) = -(a_2 - b - \theta)^2,
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A two-message PBE exists if and only if <span class="math inline">\(b &lt; \tfrac14\)</span>, in which case the cutoff is <span class="math inline">\(\theta^* =
-\tfrac12 - 2b\)</span>.</p>
+<p>A two-message PBE in the sense of Claim 5.3 (with both messages sent with positive prior probability and inducing distinct actions) exists if and only if <span class="math inline">\(b &lt; \tfrac14\)</span>, in which case the cutoff is <span class="math inline">\(\theta^* = \tfrac12 - 2b\)</span>.</p>
 </div>
 </div>
 <div class="proof">

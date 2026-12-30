@@ -288,15 +288,15 @@ Table&nbsp;1: Dynamic-programming and RL conventions.
 </tr>
 <tr class="odd">
 <td>Reward at <span class="math inline">\(t\)</span></td>
-<td><span class="math inline">\(r(s_{t},a_{t})\)</span></td>
-<td><span class="math inline">\(r_{t+1}\)</span>, the reward <em>for acting at</em> <span class="math inline">\(t\)</span></td>
+<td><span class="math inline">\(r(s_{t},a_{t})\)</span> (also Chapter 2 and Chapter 4’s objective)</td>
+<td><span class="math inline">\(r_{t+1}\)</span>, the realized reward <em>for acting at</em> <span class="math inline">\(t\)</span> (from Chapter 3 onward)</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>From Chapter 2 onward, <span class="math inline">\(r_{t+1}\)</span> is the reward received for taking <span class="math inline">\(a_{t}\)</span> in <span class="math inline">\(s_{t}\)</span>. Thus <span class="math inline">\((s_{t},a_{t},r_{t+1},s_{t+1})\)</span> records one transition, as used in <a href="03-notes.html#eq-td-state" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>, <a href="03-notes.html#eq-sarsa" class="quarto-xref">Equation&nbsp;<span>3.7</span></a> and <a href="03-notes.html#eq-qlearning" class="quarto-xref">Equation&nbsp;<span>3.9</span></a>.</p>
+<p>Chapters 1 and 2 (and Chapter 4’s objective) write <span class="math inline">\(r(s_{t},a_{t})\)</span> for deterministic or expected-reward expressions. From Chapter 3’s TD updates onward, <span class="math inline">\(r_{t+1}\)</span> denotes the realized transition reward received for taking <span class="math inline">\(a_{t}\)</span> in <span class="math inline">\(s_{t}\)</span>, so <span class="math inline">\((s_{t},a_{t},r_{t+1},s_{t+1})\)</span> records one transition, as in <a href="03-notes.html#eq-td-state" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>, <a href="03-notes.html#eq-sarsa" class="quarto-xref">Equation&nbsp;<span>3.7</span></a>, and <a href="03-notes.html#eq-qlearning" class="quarto-xref">Equation&nbsp;<span>3.9</span></a>.</p>
 </section>
 <section id="the-problem" class="level2">
 <h2 class="anchored" data-anchor-id="the-problem">The problem</h2>

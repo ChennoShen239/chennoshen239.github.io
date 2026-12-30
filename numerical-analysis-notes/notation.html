@@ -406,7 +406,7 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>“Order” is overloaded.</strong> <em>Order of accuracy</em> <span class="math inline">\(p\)</span> means error <span class="math inline">\(\bigO(h^p)\)</span> (quadrature, ODE methods, Ch. 2–3). <em>Order of convergence</em> <span class="math inline">\(q\)</span> means <span class="math inline">\(\norm{e_{k+1}}\le C\norm{e_k}^q\)</span> (iterations, Ch. 8). See <code>def-8-order-convergence</code>.</p>
+<p><strong>“Order” is overloaded.</strong> <em>Order of accuracy</em> <span class="math inline">\(p\)</span> means error <span class="math inline">\(\bigO(h^p)\)</span> (quadrature, ODE methods, Ch. 2–3). <em>Order of convergence</em> <span class="math inline">\(q\)</span> means <span class="math inline">\(\norm{e_{k+1}}\le C\norm{e_k}^q\)</span> (iterations, Ch. 8). See <a href="08-nonlinear-equations.html#def-8-order-convergence" class="quarto-xref">Definition&nbsp;<span>8.5</span></a>.</p>
 </div>
 </div>
 </div>
@@ -435,7 +435,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\tau_j(h)\)</span></td>
-<td>local truncation error (LTE), see <code>def-3-lte</code></td>
+<td>local truncation error (LTE), see <a href="03-ivp-odes.html#def-3-lte" class="quarto-xref">Definition&nbsp;<span>3.4</span></a></td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(L\)</span></td>
@@ -471,12 +471,12 @@ window.Quarto = {
 <td>Cholesky / <span class="math inline">\(LDL^\top\)</span> of an SPD matrix</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(\spec(A)=\rho(A)\)</span></td>
+<td><span class="math inline">\(\rho(A)\)</span></td>
 <td><strong>spectral radius</strong> <span class="math inline">\(\max_i\abs{\lambda_i}\)</span> (kept distinct from any norm)</td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(\cond(A)=\norm{A}\norm{A^{-1}}\)</span></td>
-<td>condition number, see <code>def-4-cond</code></td>
+<td>condition number, see <a href="04-direct-linear-systems.html#def-4-cond" class="quarto-xref">Definition&nbsp;<span>4.6</span></a></td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(T=M^{-1}N,\ x^{(k+1)}=Tx^{(k)}+c\)</span></td>
@@ -494,7 +494,7 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><span class="math inline">\(\rho(A)\)</span> is the <strong>spectral radius</strong>, never a norm, though <span class="math inline">\(\rho(A)\le\norm{A}\)</span> for any induced norm, and <span class="math inline">\(\rho(A)&lt;1\)</span> is the convergence test for stationary iterations (<code>thm-5-jacobi-gs-conv</code>).</p>
+<p><span class="math inline">\(\rho(A)\)</span> is the <strong>spectral radius</strong>, never a norm, though <span class="math inline">\(\rho(A)\le\norm{A}\)</span> for any induced norm, and <span class="math inline">\(\rho(A)&lt;1\)</span> is the convergence test for stationary iterations (<a href="05-iterative-linear-systems.html#thm-5-jacobi-gs-conv" class="quarto-xref">Theorem&nbsp;<span>5.6</span></a>).</p>
 </div>
 </div>
 </div>
@@ -527,11 +527,11 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(g(x)=x\)</span></td>
-<td>fixed-point form; <span class="math inline">\(g\)</span> a contraction with constant <span class="math inline">\(r\in[0,1)\)</span> (<code>thm-8-banach</code>)</td>
+<td>fixed-point form; <span class="math inline">\(g\)</span> a contraction with constant <span class="math inline">\(r\in[0,1)\)</span> (<a href="08-nonlinear-equations.html#thm-8-banach" class="quarto-xref">Theorem&nbsp;<span>8.1</span></a>)</td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(q\)</span></td>
-<td>order of convergence of an iteration (<code>def-8-order-convergence</code>)</td>
+<td>order of convergence of an iteration (<a href="08-nonlinear-equations.html#def-8-order-convergence" class="quarto-xref">Definition&nbsp;<span>8.5</span></a>)</td>
 </tr>
 </tbody>
 </table>
