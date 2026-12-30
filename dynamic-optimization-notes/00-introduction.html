@@ -325,7 +325,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="sec-intro-origin">The origin of optimization problems</h2>
 <section id="rationality" class="level3">
 <h3 class="anchored" data-anchor-id="rationality">Rationality</h3>
-<p>What determines a person’s behaviour? The factors split into the <em>external</em> (coercion, example, the pull of the crowd) and the <em>internal</em> (instinct, habit, experience, character, belief, knowledge, taste). Economics uses the internal factor <strong>rationality</strong> to formulate optimization problems. We adopt a deliberately narrow working definition: rationality is the capacity for <em>logical inference and precise computation</em>; it is a mode of thought that prizes rigorous deduction over intuition, hearsay, or the worship of forces one does not understand. In this sense rationality is, as von Mises argued at length in <em>Human Action</em> <span class="citation" data-cites="vonmises1949">(<a href="references.html#ref-vonmises1949" role="doc-biblioref">Mises 1949</a>)</span>, the defining feature of deliberate human conduct, and one of the twin pillars of modern science (the other being the discipline of experiment).</p>
+<p>What determines a person’s behaviour? One may distinguish <em>external</em> factors (constraints, incentives, social norms) from <em>internal</em> ones (habit, experience, belief, knowledge, taste). Economic theory isolates one internal capacity, <strong>rationality</strong>, to formulate choice as an optimization problem. Here we use a deliberately narrow working definition: rationality is purposeful choice guided by <em>consistent reasoning and calculation</em> over the available alternatives.</p>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -337,8 +337,8 @@ window.Quarto = {
 </div>
 </div>
 <ul>
-<li><p>The “advantage” (the <em>gain</em>, the <em>good</em>) need not be selfish. Under a given moral framework, every action has a well-defined worth, and that worth may incorporate altruism, concern for others’ welfare, without ceasing to be a sharp, quantifiable standard. A purely self-regarding agent is the special case in which “advantage” means private benefit alone. So long as the worth of each action is unambiguous, the rational-agent method applies, even to the analysis of moral behaviour. In physics and engineering the objective carries no ethical content: physical laws can be expressed as extremum principles.</p></li>
-<li><p>The word “most” presupposes an <strong>order</strong> on the feasible actions under which a top element can be defined. The rest of this section specifies that order.</p></li>
+<li><p>“Advantage” need not mean narrow self-interest. An agent’s ranking of actions may incorporate altruism, fairness, or social welfare; a purely self-regarding agent is simply the special case in which only private payoff matters. So long as the criterion ranks feasible actions consistently, the optimization framework applies. In physics and engineering the objective carries no purposive or ethical content at all: physical laws are often stated as extremum principles (such as least time or stationary action).</p></li>
+<li><p>The word “most” presupposes an <strong>order</strong> on the feasible actions under which a best element can be defined. The rest of this section specifies that order.</p></li>
 </ul>
 </section>
 <section id="the-five-steps-of-a-rational-agent" class="level3">
@@ -387,8 +387,8 @@ window.Quarto = {
 x^i\le y^i\ \text{ for every } i=1,\dots,n .
 \tag{1}\]</span></span></p>
 <p>This is the <em>product order</em>: a course is Pareto-better only if it is at least as good on <em>every</em> attribute. Two courses that each beat the other on some attribute are incomparable. A <span class="math inline">\(\preceq_{\mathrm{P}}\)</span>-optimal element, one that cannot be improved in any dimension without being worsened in another, is called <strong>Pareto optimal</strong>. A Pareto optimum need not exist, and when it exists it need not be unique.</p>
-<div id="exm-mate-choice" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Choosing among incomparable options)</strong></span> Suppose one must rank a set <span class="math inline">\(X\)</span> of candidates, scoring each by <em>character</em> and <em>competence</em>, <span class="math inline">\(f(x)=(f^1(x),f^2(x))\in\mathbb{R}^2\)</span>. The natural order on <span class="math inline">\(\mathbb{R}^2\)</span> is the Pareto order 1: candidate <span class="math inline">\(x\)</span> is unambiguously worse than <span class="math inline">\(y\)</span> only if <span class="math inline">\(y\)</span> is at least as good in both character and competence. Two candidates, one of finer character and the other of greater competence, are <em>incomparable</em> under <span class="math inline">\(\preceq_{\mathrm{P}}\)</span>. A <strong>weighted sum</strong> <span class="math inline">\(\theta_1 f^1(x)+\theta_2 f^2(x)\)</span> trades the two attributes off against each other at fixed rates <span class="math inline">\(\theta_1,\theta_2&gt;0\)</span>. This defines a complete preorder. A best element exists when <span class="math inline">\(X\)</span> is finite, or when <span class="math inline">\(X\)</span> is compact and both attribute functions are continuous. Distinct candidates can still tie.</p>
+<div id="exm-multi-attribute" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Choosing among incomparable options)</strong></span> Suppose a committee must rank a set <span class="math inline">\(X\)</span> of candidates, scoring each along two attributes such as <em>research promise</em> and <em>teaching skill</em>, <span class="math inline">\(f(x)=(f^1(x),f^2(x))\in\mathbb{R}^2\)</span>. The natural benchmark on <span class="math inline">\(\mathbb{R}^2\)</span> is the Pareto order <a href="#eq-pareto" class="quarto-xref">Equation&nbsp;<span>1</span></a>: candidate <span class="math inline">\(x\)</span> is unambiguously worse than <span class="math inline">\(y\)</span> only if <span class="math inline">\(y\)</span> is at least as strong on both dimensions. Two candidates, one stronger in research and the other stronger in teaching, are <em>incomparable</em> under <span class="math inline">\(\preceq_{\mathrm{P}}\)</span>. A <strong>weighted sum</strong> <span class="math inline">\(\theta_1 f^1(x)+\theta_2 f^2(x)\)</span> trades the two attributes off against each other at fixed weights <span class="math inline">\(\theta_1,\theta_2&gt;0\)</span>. This induces a complete preorder. A best element exists when <span class="math inline">\(X\)</span> is finite, or when <span class="math inline">\(X\)</span> is compact and both attribute functions are continuous. Distinct candidates can still tie.</p>
 </div>
 </section>
 <section id="preferences-a-complete-order" class="level3">
@@ -425,11 +425,7 @@ x_1 \preceq x_2 \quad\Longleftrightarrow\quad f(x_1)\le_Y f(x_2).
 <p>Two cases recur:</p>
 <ul>
 <li><p><strong><span class="math inline">\(Y=\mathbb{R}\)</span></strong> (a single real-valued objective). The order <span class="math inline">\(\le_Y\)</span> is the usual order on the line, automatically complete, so <span class="math inline">\(f:X\to\mathbb{R}\)</span> delivers a complete order for free, and “find the best <span class="math inline">\(x\)</span>” becomes “maximize <span class="math inline">\(f\)</span>”. This is the case the whole book treats.</p></li>
-<li><p><strong><span class="math inline">\(Y=\mathbb{R}^n\)</span>, <span class="math inline">\(n&gt;1\)</span></strong> (a vector-valued objective), with <span class="math inline">\(\le_Y\)</span> the Pareto order</p>
-<ol class="example" type="1">
-<li>Now <span class="math inline">\(f\)</span> induces only a partial order; the problem is <strong>multi-objective</strong>, and one either accepts Pareto optimality or completes the order by a weighted sum, as in</li>
-<li></li>
-</ol></li>
+<li><p><strong><span class="math inline">\(Y=\mathbb{R}^n\)</span>, <span class="math inline">\(n&gt;1\)</span></strong> (a vector-valued objective), with <span class="math inline">\(\le_Y\)</span> the Pareto order <a href="#eq-pareto" class="quarto-xref">Equation&nbsp;<span>1</span></a>. Now <span class="math inline">\(f\)</span> induces only a partial order; the problem is <strong>multi-objective</strong>, and one either accepts Pareto optimality or completes the order by a weighted sum, as in <a href="#exm-multi-attribute" class="quarto-xref">Example&nbsp;<span>1</span></a>.</p></li>
 </ul>
 </section>
 </section>
@@ -636,9 +632,6 @@ T[y]=\int_0^p \frac{\sqrt{1+y'^2}}{\sqrt{2gy}}\,\mathrm{d}x .
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-bellman1957" class="csl-entry" role="listitem">
 Bellman, Richard. 1957. <em>Dynamic Programming</em>. Princeton University Press.
-</div>
-<div id="ref-vonmises1949" class="csl-entry" role="listitem">
-Mises, Ludwig von. 1949. <em>Human Action: A Treatise on Economics</em>. Yale University Press.
 </div>
 <div id="ref-pontryagin1962" class="csl-entry" role="listitem">
 Pontryagin, L. S., V. G. Boltyanskii, R. V. Gamkrelidze, and E. F. Mishchenko. 1962. <em>The Mathematical Theory of Optimal Processes</em>. Interscience Publishers.
