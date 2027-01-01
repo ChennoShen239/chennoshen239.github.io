@@ -15,6 +15,11 @@
   font-weight: 300;
 }
 
+.photo-page header,
+.photo-page footer {
+  font-family: 'Spectral', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
 .photo-page .wrap { max-width: 1056px; }
 .photo-page .hdr-note { flex-basis: 100%; font-size: .8125rem; }
 .photo-page a { color: var(--ink); }

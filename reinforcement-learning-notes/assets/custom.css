@@ -6,22 +6,46 @@
   --sans:'Spectral',Georgia,'Times New Roman',serif;
   --body:'Spectral',Georgia,'Times New Roman',serif;
   --ease:cubic-bezier(.2,.6,.2,1);
-  /* theme.scss uses var(--code-bg); Quarto's SCSS css-vars step is disabled by a
-     parser bug, so the token has to be declared here like the rest. Value = $code-bg. */
   --code-bg:rgba(22,24,29,.045);
 }
 
-#title-block-header .description{display:none}
+html,body{overflow-x:hidden}
+body{font-synthesis-weight:none}
+b,strong{font-weight:600}
 
 /* Keep wide equations within the reading column. */
 mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+
+@media (max-width:768px){
+  .quarto-page-breadcrumbs,.quarto-page-breadcrumbs .breadcrumb{
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-wrap:nowrap;
+  }
+  .quarto-secondary-nav .container-fluid{min-width:0}
+}
+
+#title-block-header .description{display:none}
 
 @media (max-width:760px){
   .content table,.content .math.display{display:block;max-width:100%;overflow-x:auto}
 }
 
-/* Note blocks: results, examples, proofs, and cautions. */
-main.content :is(.callout, .theorem, .proof){
+/* Return link in the book sidebar header. */
+.sidebar-header-items .site-backlink,
+#quarto-sidebar .site-backlink{
+  display:inline-block;
+  font-family:var(--sans);
+  font-size:.88rem;
+  color:var(--muted);
+  text-decoration:none;
+  margin-bottom:.35rem;
+}
+#quarto-sidebar .site-backlink:hover{
+  color:var(--red);
+  text-decoration:none;
+}
+
+/* Note blocks: results, definitions, examples, and callouts. */
+main.content :is(.callout, .theorem){
   --block-accent:#496b82;
   --block-border:#d4dfe6;
   --block-bg:#f5f8fa;
@@ -42,7 +66,7 @@ main.content :is(.callout-tip, .example, .block-example){
   --block-border:#d8e2d8;
   --block-bg:#f5f8f4;
 }
-main.content :is(.proof, .block-proof, .block-context){
+main.content :is(.block-proof, .block-context){
   --block-accent:#66635f;
   --block-border:#dfddd9;
   --block-bg:#f8f7f5;
@@ -70,9 +94,25 @@ main.content .callout .callout-body{
 }
 main.content :is(.callout-body, .theorem, .proof) > :last-child{margin-bottom:0}
 main.content :is(.block-result, .block-proof, .block-example) .callout-icon-container{display:none}
-main.content :is(.theorem-title, .proof-title){
+main.content .theorem-title{
   display:block;
   margin-bottom:.35rem;
   color:var(--block-accent);
+  font-weight:600;
 }
-main.content .theorem-title strong{color:var(--block-accent)}
+main.content .theorem-title strong{color:var(--block-accent);font-weight:600}
+
+/* Standard proofs sit unboxed on the page beneath shaded theorem blocks. */
+main.content .proof{
+  margin:.85rem 0 1.4rem;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+main.content .proof .proof-title{
+  display:inline;
+  margin-right:.25em;
+  font-style:italic;
+  font-weight:400;
+  color:var(--ink);
+}
